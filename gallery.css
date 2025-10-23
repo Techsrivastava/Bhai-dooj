@@ -1,0 +1,513 @@
+/* ===== Intro Logo Container ===== */
+.intro-logo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(0, 5, 25, 0.98) 0%,
+    rgba(0, 10, 50, 0.98) 100%
+  );
+}
+
+/* Particles canvas */
+#particleCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* ===== 🌌 Glass + Particle M Effect ===== */
+.glass-m {
+  font-family: "Playfair Display", serif;
+  font-size: 12rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  position: relative;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.2),
+    rgba(255, 255, 255, 0.05)
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  backdrop-filter: blur(10px) saturate(180%);
+  text-shadow: 0 0 15px rgba(0, 255, 200, 0.8), 0 0 30px rgba(255, 212, 40, 0.8),
+    0 0 60px rgba(0, 255, 200, 0.5);
+  opacity: 0;
+  transform: scale(0.8);
+  animation: mGlassAppear 4s ease-in-out forwards 0.5s;
+  z-index: 2;
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+/* Particles behind M */
+#particleCanvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Smooth fade-out of whole intro */
+@keyframes introFadeOut {
+  0%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* Elegant appearance animation */
+@keyframes mGlassAppear {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+    filter: blur(8px);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ===== 🎧 Background & Theme (Deep Water) ===== */
+body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(
+      circle at var(--x1, 20%) var(--y1, 30%),
+      rgba(0, 5, 25, 0.95) 0%,
+      rgba(0, 10, 50, 0.95) 60%,
+      rgba(0, 15, 40, 1) 100%
+    ),
+    radial-gradient(
+      circle at var(--x2, 80%) var(--y2, 70%),
+      rgba(0, 20, 60, 0.3) 0%,
+      rgba(0, 5, 25, 0) 60%
+    ),
+    radial-gradient(
+      circle at var(--x3, 50%) var(--y3, 50%),
+      rgba(0, 30, 80, 0.2) 0%,
+      rgba(0, 5, 25, 0) 50%
+    );
+  background-blend-mode: overlay;
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  text-align: center;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* ===== Title ===== */
+/* Add these styles to your gallery.css for the glitch effect */
+
+.title {
+  margin: 0 0 40px 0;
+  font-size: 2.8rem;
+  text-shadow: 0 0 15px #f78361, 0 0 25px #ffd428;
+  color: #ffd428;
+  opacity: 0;
+  transform: translateY(-40px);
+  animation: slideFadeIn 1.2s forwards 5s;
+  font-family: monospace;
+  letter-spacing: 2px;
+  transition: all 0.1s;
+}
+
+/* Glitch animation state */
+.title.glitch-animating {
+  animation: glitchShake 0.3s infinite;
+}
+
+/* Final revealed state */
+.title.glitch-revealed {
+  animation: none;
+  text-shadow: 0 0 15px #f78361, 0 0 25px #ffd428;
+}
+
+/* Glitch shake keyframes */
+@keyframes glitchShake {
+  0%,
+  100% {
+    transform: translate(0, 0);
+    text-shadow: 0 0 15px #f78361, 0 0 25px #ffd428;
+  }
+  25% {
+    transform: translate(-3px, 2px);
+    text-shadow: -2px 0 #ff00ff, 2px 0 #00ffff;
+  }
+  50% {
+    transform: translate(3px, -2px);
+    text-shadow: 2px 0 #ff00ff, -2px 0 #00ffff;
+  }
+  75% {
+    transform: translate(-2px, -3px);
+    text-shadow: -2px 0 #00ffff, 2px 0 #ff00ff;
+  }
+}
+
+@keyframes slideFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* ===== Quadrant Grid ===== */
+.quadrant-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  width: 90vw;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 0 40px 0;
+}
+
+/* ===== Quadrants Dark Theme ===== */
+.quadrant {
+  aspect-ratio: 3 / 4;
+  width: 100%;
+  height: auto;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #000000, #0a0a0a);
+  border: 2px solid rgba(0, 255, 128, 0.3);
+  box-shadow: 0 0 20px rgba(0, 255, 128, 0.2), 0 0 10px rgba(255, 165, 0, 0.1);
+  overflow: hidden;
+  position: relative;
+  opacity: 0;
+  transform: translateY(50px) scale(0.9);
+  transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease,
+    background 0.4s ease;
+}
+
+/* Hover Glow Effect */
+.quadrant::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 20px;
+  background: linear-gradient(
+    45deg,
+    rgba(0, 255, 128, 0.4),
+    rgba(255, 165, 0, 0.3),
+    rgba(0, 255, 128, 0.4),
+    rgba(255, 165, 0, 0.3)
+  );
+  background-size: 600% 600%;
+  filter: blur(15px);
+  opacity: 0;
+  z-index: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  animation: rgbGlow 6s linear infinite;
+}
+
+.quadrant:hover::before {
+  opacity: 1;
+}
+
+.quadrant img {
+  position: relative;
+  z-index: 1;
+  border-radius: 12px;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.8s ease-in-out, transform 1.2s ease-in-out,
+    filter 0.5s ease;
+}
+
+/* Hover Interaction */
+.quadrant:hover {
+  transform: scale(1.08) rotate(2deg);
+  box-shadow: 0 0 40px rgba(0, 255, 128, 0.6), 0 0 60px rgba(255, 165, 0, 0.4);
+}
+
+.quadrant:hover img {
+  transform: scale(1.05) rotate(1deg);
+  filter: brightness(1.2) contrast(1.1);
+}
+
+/* Gradient Animation */
+@keyframes rgbGlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* ===== STEP 1: Quadrant container styles ===== */
+.quadrant {
+  aspect-ratio: 3 / 4;
+  width: 100%;
+  height: auto;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #000000, #0a0a0a);
+  border: 2px solid rgba(0, 255, 128, 0.3);
+  box-shadow: 0 0 20px rgba(0, 255, 128, 0.2), 0 0 10px rgba(255, 165, 0, 0.1);
+  overflow: hidden;
+  position: relative;
+  opacity: 0;
+  transform-origin: center;
+  transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease,
+    background 0.4s ease;
+}
+
+/* ===== STEP 2: BUTTERFLY ENTRANCE (quadrants themselves) ===== */
+#quad1 {
+  animation: butterflyOpen 1.2s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards
+      2.2s,
+    glowPulse 1.2s ease-in-out 5.2s;
+  transform-origin: left center;
+}
+
+#quad2 {
+  animation: butterflyOpen 1.2s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards
+      2.4s,
+    glowPulse 1.2s ease-in-out 5.4s;
+  transform-origin: right center;
+}
+
+#quad3 {
+  animation: butterflyOpen 1.2s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards
+      2.6s,
+    glowPulse 1.2s ease-in-out 5.6s;
+  transform-origin: left center;
+}
+
+#quad4 {
+  animation: butterflyOpen 1.2s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards
+      2.8s,
+    glowPulse 1.2s ease-in-out 5.8s;
+  transform-origin: right center;
+}
+
+@keyframes butterflyOpen {
+  0% {
+    opacity: 0;
+    transform: perspective(1000px) rotateY(90deg) scale(0.3);
+    filter: blur(10px) brightness(2);
+  }
+  50% {
+    opacity: 0.7;
+    transform: perspective(1000px) rotateY(15deg) scale(1.05);
+    filter: blur(3px) brightness(1.5);
+  }
+  80% {
+    opacity: 1;
+    transform: perspective(1000px) rotateY(-5deg) scale(1.02);
+    filter: blur(0) brightness(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1000px) rotateY(0deg) scale(1);
+    filter: blur(0) brightness(1);
+  }
+}
+
+@keyframes glowPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(0, 255, 128, 0.2), 0 0 10px rgba(255, 165, 0, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(0, 255, 128, 0.6), 0 0 30px rgba(255, 165, 0, 0.4);
+  }
+}
+
+/* ===== STEP 3: Images base styles ===== */
+.quadrant img {
+  position: relative;
+  z-index: 1;
+  border-radius: 12px;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.8s ease-in-out, transform 1.2s ease-in-out,
+    filter 0.5s ease;
+}
+
+/* ===== STEP 4: IMAGE TRANSITIONS (after butterfly completes) ===== */
+
+/* QUADRANT 1: Explosive Shatter In */
+#quad1 img {
+  transform: scale(0.3) rotate(45deg);
+  filter: blur(20px);
+}
+
+#quad1 img.fadeShow {
+  animation: explosiveEntry 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes explosiveEntry {
+  0% {
+    transform: scale(0.3) rotate(45deg);
+    opacity: 0;
+    filter: blur(20px) brightness(2);
+  }
+  60% {
+    transform: scale(1.15) rotate(-5deg);
+    opacity: 1;
+    filter: blur(0) brightness(1.3);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+    filter: blur(0) brightness(1);
+  }
+}
+
+/* QUADRANT 2: 3D Flip Reveal */
+#quad2 img {
+  transform: perspective(1000px) rotateY(-180deg) scale(0.8);
+}
+
+#quad2 img.slideShow {
+  animation: flip3D 1s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards;
+}
+
+@keyframes flip3D {
+  0% {
+    transform: perspective(1000px) rotateY(-180deg) scale(0.8);
+    opacity: 0;
+    filter: brightness(0.5);
+  }
+  50% {
+    transform: perspective(1000px) rotateY(-90deg) scale(0.9);
+    opacity: 0.5;
+    filter: brightness(1.5);
+  }
+  100% {
+    transform: perspective(1000px) rotateY(0deg) scale(1);
+    opacity: 1;
+    filter: brightness(1);
+  }
+}
+
+/* QUADRANT 3: Glitch Materialize */
+#quad3 img {
+  transform: translate(-50px, -50px) scale(0.5);
+  filter: blur(15px);
+}
+
+#quad3 img.rotateShow {
+  animation: glitchMaterialize 1s steps(4) forwards;
+}
+
+@keyframes glitchMaterialize {
+  0% {
+    transform: translate(-50px, -50px) scale(0.5);
+    opacity: 0;
+    filter: blur(15px) hue-rotate(90deg);
+  }
+  20% {
+    transform: translate(30px, -20px) scale(0.7);
+    opacity: 0.3;
+    filter: blur(10px) hue-rotate(45deg);
+  }
+  40% {
+    transform: translate(-20px, 30px) scale(0.85);
+    opacity: 0.6;
+    filter: blur(5px) hue-rotate(-45deg);
+  }
+  60% {
+    transform: translate(15px, -15px) scale(1.05);
+    opacity: 0.8;
+    filter: blur(2px) hue-rotate(20deg);
+  }
+  80% {
+    transform: translate(-10px, 10px) scale(0.95);
+    opacity: 0.9;
+    filter: blur(1px) hue-rotate(-10deg);
+  }
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+    filter: blur(0) hue-rotate(0deg);
+  }
+}
+
+/* QUADRANT 4: Liquid Morph */
+#quad4 img {
+  transform: scale(0.1);
+  border-radius: 50%;
+  filter: blur(30px) contrast(2);
+}
+
+#quad4 img.zoomShow {
+  animation: liquidMorph 1.4s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards;
+}
+
+@keyframes liquidMorph {
+  0% {
+    transform: scale(0.1);
+    opacity: 0;
+    border-radius: 50%;
+    filter: blur(30px) contrast(2) saturate(3);
+  }
+  30% {
+    transform: scale(0.6);
+    opacity: 0.4;
+    border-radius: 40%;
+    filter: blur(15px) contrast(1.5) saturate(2);
+  }
+  60% {
+    transform: scale(1.2);
+    opacity: 0.8;
+    border-radius: 20%;
+    filter: blur(5px) contrast(1.2) saturate(1.5);
+  }
+  85% {
+    transform: scale(0.95);
+    opacity: 1;
+    border-radius: 5%;
+    filter: blur(1px) contrast(1.1) saturate(1.2);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+    border-radius: 0%;
+    filter: blur(0) contrast(1) saturate(1);
+  }
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bhai Dooj Night</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Night sky background -->
+    <div class="night-sky"></div>
+
+    <!-- Background audio -->
+    <audio id="bgAudio" src="audio1.mp3"></audio>
+    <audio id="bgMusic" src="audio1.mp3" loop></audio>
+    <audio id="gallery" src="audio1.mp3" loop></audio>
+
+    <!-- Overlay start screen -->
+    <div id="startScreen">
+      <button id="startBtn">✨ Start ✨</button>
+    </div>
+
+    <!-- Main content -->
+    <header class="content">
+      <h1>🌙 Happy Bhai Dooj 🌙 Di ....</h1>
+      <br />
+      <br />
+      <br />
+      <div class="typewriter">
+        <p id="wishText"></p>
+      </div>
+    </header>
+    <br />
+    <br />
+    <br />
+
+    <div id="personalMessageBox" style="display: none">
+      <div class="message-content" id="messageContent"></div>
+    </div>
+
+    <!-- Sections -->
+    <main class="sections">
+      <div class="section-box" id="wordsBox">
+        <h2>Words by Me</h2>
+        <p>Click to read my personal message! 💛</p>
+      </div>
+      <div class="section-box" id="galleryBox">
+        <h2>Gallery</h2>
+        <p>Click for some good pics of you with cool handmade transition! 📸</p>
+      </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="fireflies.js"></script>
+    <script src="typewriter.js"></script>
+    <script src="sections.js"></script>
+  </body>
+</html>
