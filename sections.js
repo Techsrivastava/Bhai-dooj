@@ -49,35 +49,32 @@ const wordsBox = document.getElementById("wordsBox");
 const messageBox = document.getElementById("personalMessageBox");
 const messageContent = document.getElementById("messageContent");
 
-const messageText = `Hey didi,
+const messageText = `Hey Morvika di,
 
-I hope you’re doing your best and that life is being kind to you — both physically and mentally. You truly deserve every bit of peace, success, and happiness in this world.
+I hope you’re doing well and that life’s treating you kindly — both physically and mentally. You truly deserve all the peace, happiness, and success in this world.
 
-There’s something I’ve wanted to say for a long time… I’m quite an introverted person, and honestly, I overthink a lot. Every time I think of talking to you, my mind starts whispering that maybe my presence would bother you… or that maybe you don’t really want to talk to me. I know that’s not true, but my overthinking always wins.
+There’s something I’ve been wanting to share for a while now. You know I’m quite an introverted person — I overthink everything. Every time I think of talking to you, my mind starts saying maybe I’d disturb you, or maybe you don’t really want to talk to me. I know that’s not true, but still, my overthinking wins most of the time.
 
-Still, deep down, I really miss those carefree days — when we were kids, laughing, playing, teasing each other, and sharing those small, unforgettable moments. Those memories might seem ordinary, but to me, they’re precious — tiny pieces of my childhood that always make me smile.
+Even though it’s only been the last few months since we started talking , it honestly feels like I’ve known you forever. There’s this natural comfort and connection that I can’t really explain — it just feels good. Every time we talk, it brings a strange kind of calm and happiness that I don’t usually feel with many people.
 
-Do you remember when we were at Grandma’s house — me, Pinku bhaiya, and you on the first floor — and how me and Pinku bhaiya used to enjoy irritating you? That was one of the best moments I still remember. And the other one — when we met at Karishma didi’s jagran — that day was special too. After such a long time, seeing you again and having fun like old times meant so much to me. There are so many small moments like these, and I don’t even know if you remember them all, but for me, they’re treasures.
+I know I’m still not as mature as you, but someday I’ll get there. Still, I like being the way I am — trying to handle things on the outside while still keeping that simple, genuine side inside me. Maybe I don’t say much, but I value every small interaction we’ve had — they really mean a lot to me.
 
-I know I’m not as mature as you and Pinku bhaiya, but in the future I will be. Still, I love this dual identity — being mature in front of others, yet, for myself, still a child holding onto these memories. I think I might forget some of them as I grow, but I will try my best to treasure them forever.
+You’ve always inspired me, di — your calm nature, your confidence, and the way you carry yourself. Ravi bhaiya often tells me about how well you’re doing, and even if I act normal, I actually feel proud. You’ve always been someone I quietly look up to — even if I’ve never said it directly.
 
-Didi, I’ve always admired you — your confidence, your calmness, and the way you handle everything with so much grace. Papa often tells me about how well you’re doing, and even though I might pretend not to care, the truth is, I feel proud. Deep down, you’ve always been a quiet inspiration to me, even if I never said it out loud.
+Honestly, today I just wanted to talk to you — even for a few minutes — laugh a little, and just feel that warmth again. But somehow, I couldn’t find the courage to say it directly. Maybe that’s just the introvert in me… or maybe I didn’t want to sound too emotional.
 
-Today, I just wanted to talk to you — even if just for five minutes — to laugh a little and feel that old bond again. But somehow, I couldn’t find the courage to ask for those five minutes. Maybe that’s just the introvert in me… or maybe it’s because I don’t want to sound too emotional.
+If I ever get another life, I truly wish you’d be my real big sister — someone I could talk to freely, someone I could share everything with. You know, being the eldest son isn’t easy — there’s always responsibility and pressure — and sometimes, I just wish I had someone to talk to openly. I know you’d understand.
 
-Also, didi, this thing I made — it’s one of the skills I’ve developed over the past three years. It might look small or even silly to others, but it took me three days and nights to complete. For me, it’s not just a project — it’s a small piece of my heart, something that holds all my effort, emotion, and love for you.
+I know this message is emotional, but writing is the only way I can express what I really feel. I may not be able to say it all out loud, but I hope this reaches your heart the way I mean it. ❤️
 
-If God gives me another life, I truly wish you’d be my real big sister — someone I could hug without hesitation, someone I could tell everything to as i know being oldest son is not good due to duties and tension on our head and also due to sometimes, didi, there’s so much I wish I could share, but I can’t — not even with my parents (you know how it is with boys).
+Just wanted to say one last thing — no matter how far life takes us, you’ll always have a special place in my heart. I’m genuinely proud of you, and I’ll always keep cheering for you silently, always.
 
-And didi… I know this letter is emotional,
-but this is the only way I can express myself.
-I can’t really say it in words, because I’m an introvert —
-so I wrote it instead, hoping it reaches your heart the way I mean it to. ❤️
-
-I just want to say one last thing — no matter how far life takes us, you’ll always hold a special place in my heart. I’m genuinely proud of you, and I’ll always keep cheering for you silently from my side.
-
-Happy Bhai Dooj, Mishu didi.
-You’ll always be more than just a cousin — you’re my sister, my inspiration, and my silent strength. ❤️ and one last request don't show this letter to any elser as if parents find out I will be done just I need this relief and help from you `;
+Happy Bhai Dooj, Morvika di. ❤️
+You’ll always be more than a cousin to me — you’re my sister, my inspiration, and my quiet strength.
+And please, don’t show this message to anyone else😅 — I just needed to share this honestly with you.
+With lots of respect and silent admiration,
+Your Chotu Bhaiyya,
+Adarsh`;
 
 wordsBox.addEventListener("click", () => {
   messageBox.classList.add("show");
